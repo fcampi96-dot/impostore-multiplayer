@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>L'Impostore</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header><span class="eyebrow">PARTY GAME · 3–12 GIOCATORI</span><h1>L’Impostore</h1><p>Trova chi improvvisa prima che scopra la parola.</p></header>
+    <section id="entry" class="panel">
+      <label>Il tuo nome<input id="name" maxlength="24" placeholder="Es. Giulia" autocomplete="name"></label>
+      <div class="entry-actions"><button id="create" class="primary">Crea una stanza</button><span>oppure</span></div>
+      <div class="join-row"><input id="code" maxlength="5" placeholder="CODICE" aria-label="Codice stanza"><button id="join">Entra</button></div>
+      <p id="error" class="error" role="alert"></p>
+    </section>
+    <section id="game" hidden>
+      <div class="room-bar"><div><span class="eyebrow">STANZA</span><strong id="room-code"></strong></div><button id="copy" class="ghost">Copia invito</button></div>
+      <section class="panel stage">
+        <div id="lobby" hidden><span class="eyebrow">IN ATTESA</span><h2>Invita la squadra</h2><p>Condividi il codice stanza. Quando siete almeno in 3, chi ha creato la stanza può iniziare.</p><div id="players" class="players"></div><button id="start" class="primary host">Inizia partita</button></div>
+        <div id="secret" hidden><span class="eyebrow">IL TUO SEGRETO</span><h2 id="secret-title"></h2><div id="secret-card" class="secret-card"></div><p class="small">Memorizza, poi nascondi questa schermata. Parlatene senza dire la parola.</p><button id="hide-secret" class="ghost">Ho memorizzato</button><div id="host-discussion" hidden><button id="open-vote" class="primary">Apri la votazione</button></div></div>
+        <div id="discussion" hidden><span class="eyebrow">DISCUSSIONE</span><h2>Chi è l’impostore?</h2><p>Fate un giro di indizi, poi l’host apre la votazione.</p><div id="discussion-host" hidden><button id="open-vote-2" class="primary">Apri la votazione</button></div></div>
+        <div id="vote" hidden><span class="eyebrow">VOTAZIONE</span><h2>Scegli il sospetto</h2><p id="vote-status"></p><div id="vote-players" class="players"></div><button id="reveal" class="primary host">Mostra il risultato</button></div>
+        <div id="result" hidden><span class="eyebrow">RISULTATO</span><h2 id="result-title"></h2><div id="result-text" class="result-text"></div><button id="again" class="primary host">Nuova partita</button></div>
+      </section>
+    </section>
+  </main><script src="app.js"></script>
+</body></html>
